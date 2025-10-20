@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.example.Signature" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <name>Signature video</name>
+    <description>Application de signature d'une video</description>
+    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">Apache Cordova Team</author>
+    <content src="index.html" />
+
+    <allow-navigation href="*" />
+    <allow-intent href="*" />
+    <access origin="*" />
+
+   <platform name="android">
+        <preference name="AndroidXEnabled" value="true" />
+        <!-- Permissions -->
+       <edit-config file="AndroidManifest.xml" mode="merge" target="/manifest" parent="/*" xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.CAMERA" />
+            <uses-permission android:name="android.permission.RECORD_AUDIO" />
+            <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+            <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+            <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+            <!--<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />-->
+            <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+            <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+            <uses-permission android:name="android.permission.WRITE_MEDIA_VIDEO" />
+        </edit-config>
+        
+        <!-- Features camera -->
+        <feature name="Camera">
+            <param name="android-package" value="org.apache.cordova.camera.CameraLauncher" />
+        </feature>
+    </platform>
+
+  
+<platform name="ios">
+    <config-file target="*-Info.plist" parent="NSPhotoLibraryAddUsageDescription">
+        <string>Cette application a besoin d'accéder à votre galerie pour sauvegarder des vidéos.</string>
+    </config-file>
+    <config-file target="*-Info.plist" parent="NSPhotoLibraryUsageDescription">
+        <string>Cette application a besoin d'accéder à votre galerie pour sauvegarder des vidéos.</string>
+    </config-file>
+</platform>
+</widget>
